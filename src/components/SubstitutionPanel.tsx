@@ -82,7 +82,7 @@ interface SubstitutionRecord {
   created_at: string;
 }
 
-export function SubstitutionPanel() {
+export function SubstitutionPanel({ onSwapComplete }: { onSwapComplete?: () => void }) {
   const [stable, setStable] = useState<StableEntry[]>([]);
   const [wrestlers, setWrestlers] = useState<Wrestler[]>([]);
   const [substitutions, setSubstitutions] = useState<SubstitutionRecord[]>([]);
@@ -161,6 +161,7 @@ export function SubstitutionPanel() {
       setMessage("SWAP COMPLETE!");
       setSwappingTier(null);
       loadData();
+      onSwapComplete?.();
     } else {
       const err = await res.json();
       setMessage(err.error || "SWAP FAILED");
