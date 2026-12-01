@@ -31,6 +31,7 @@ export default function Home() {
   const [bashoEndedLabel, setBashoEndedLabel] = useState<string | null>(null);
   const [currentDay, setCurrentDay] = useState(0);
   const [hasSubClash, setHasSubClash] = useState(false);
+  const [subClashRefresh, setSubClashRefresh] = useState(0);
 
   useEffect(() => {
     setActiveTab(tabFromHash(!!session));
@@ -77,7 +78,7 @@ export default function Home() {
       const nextDayBouts: ClashBout[] = boutsData.boutsByDay?.[currentDay + 1] ?? [];
       setHasSubClash(detectClashes(stableIds, nextDayBouts).length > 0);
     });
-  }, [session, currentDay]);
+  }, [session, currentDay, subClashRefresh]);
 
   const navigateTo = (tab: Tab) => {
     window.history.pushState(null, "", `#${tab}`);
@@ -214,7 +215,7 @@ export default function Home() {
         )}
 
         {activeTab === "substitution" && session && (
-          <SubstitutionPanel />
+          <SubstitutionPanel onSwapComplete={() => setSubClashRefresh((n) => n + 1)} />
         )}
 
         {activeTab === "admin" && session?.admin && (
